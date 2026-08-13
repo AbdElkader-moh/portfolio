@@ -1,0 +1,73 @@
+.contact__panel {
+  position: relative;
+  text-align: center;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 72px 40px;
+  border-radius: var(--radius-l);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    background: var(--gradient);
+    opacity: 0.08;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  .eyebrow {
+    justify-content: center;
+
+    &::before {
+      display: none;
+    }
+  }
+
+  .section-title {
+    margin-bottom: 14px;
+  }
+
+  .section-lead {
+    margin: 0 auto 36px;
+  }
+}
+
+.contact__cta {
+  margin-bottom: 44px;
+}
+
+.contact__links {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: center;
+}
+
+.contact__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14.5px;
+  color: var(--text-dim);
+  transition: color 0.25s ease, transform 0.25s ease;
+
+  svg {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+  }
+
+  &:hover {
+    color: var(--accent-2);
+    transform: translateY(-1px);
+  }
+}

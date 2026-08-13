@@ -1,0 +1,122 @@
+.about__grid {
+  display: grid;
+  grid-template-columns: 1.7fr 1fr;
+  gap: 48px;
+  margin-bottom: 64px;
+
+  @media (max-width: 780px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.about__bio {
+  font-size: 17px;
+  line-height: 1.75;
+}
+
+.about__languages {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-m);
+  padding: 28px;
+  height: fit-content;
+
+  h3 {
+    font-size: 15px;
+    margin-bottom: 18px;
+    color: var(--text-faint);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  li {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+    font-weight: 500;
+
+    &:last-child {
+      border-bottom: none;
+    }
+  }
+
+  .level {
+    color: var(--accent-2);
+    font-family: var(--font-mono);
+    font-size: 13px;
+  }
+}
+
+.about__education {
+  display: grid;
+  gap: 18px;
+}
+
+.edu-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 24px;
+  padding: 28px 30px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-m);
+  transition: border-color 0.3s ease, transform 0.3s ease;
+  overflow: hidden;
+
+  &:hover {
+    border-color: var(--border-strong);
+    transform: translateY(-3px);
+  }
+
+  h3 {
+    font-size: 18px;
+    margin-bottom: 6px;
+  }
+
+  &__mark {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--gradient);
+    box-shadow: 0 0 0 6px var(--gradient-soft);
+  }
+
+  &__degree {
+    font-size: 14.5px;
+  }
+
+  &__detail {
+    margin-top: 6px;
+    font-size: 13px;
+    color: var(--accent-2);
+    font-family: var(--font-mono);
+  }
+
+  &__meta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+    font-size: 13.5px;
+    color: var(--text-faint);
+    text-align: right;
+    white-space: nowrap;
+  }
+
+  @media (max-width: 640px) {
+    grid-template-columns: 1fr;
+    gap: 10px;
+
+    &__mark {
+      display: none;
+    }
+
+    &__meta {
+      align-items: flex-start;
+      text-align: left;
+    }
+  }
+}

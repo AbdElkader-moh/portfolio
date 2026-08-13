@@ -1,0 +1,36 @@
+<section id="projects" class="section projects">
+  <div class="container">
+    <p class="eyebrow" appReveal>Projects</p>
+    <h2 class="section-title" appReveal>Things I've shipped.</h2>
+    <p class="section-lead" appReveal [appRevealDelay]="80">
+      A couple of systems that went from architecture diagram to running containers.
+    </p>
+
+    <div class="projects__grid">
+      @for (item of items; track item.name; let i = $index) {
+        <article class="project-card" appReveal [appRevealDelay]="i * 120">
+          <div class="project-card__index">0{{ i + 1 }}</div>
+
+          <header>
+            <h3>{{ item.name }}</h3>
+            <span class="project-card__period">{{ item.period }}</span>
+          </header>
+
+          <p class="project-card__desc">{{ item.description }}</p>
+
+          <ul class="project-card__points">
+            @for (point of item.points; track point) {
+              <li>{{ point }}</li>
+            }
+          </ul>
+
+          <div class="project-card__tags">
+            @for (tag of item.tags; track tag) {
+              <span>{{ tag }}</span>
+            }
+          </div>
+        </article>
+      }
+    </div>
+  </div>
+</section>

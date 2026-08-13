@@ -1,0 +1,42 @@
+<section id="experience" class="section experience">
+  <div class="container">
+    <p class="eyebrow" appReveal>Experience</p>
+    <h2 class="section-title" appReveal>Where I've been building.</h2>
+    <p class="section-lead" appReveal [appRevealDelay]="80">
+      Two internships, one recurring theme: turning specs into APIs that survive contact with
+      real traffic.
+    </p>
+
+    <div class="timeline">
+      @for (item of items; track item.company; let i = $index) {
+        <article class="timeline__item" appReveal [appRevealDelay]="i * 120">
+          <div class="timeline__rail">
+            <span class="timeline__dot"></span>
+            @if (i < items.length - 1) {
+              <span class="timeline__line"></span>
+            }
+          </div>
+
+          <div class="timeline__card">
+            <header>
+              <div>
+                <h3>{{ item.role }}</h3>
+                <p class="timeline__company">{{ item.company }}</p>
+              </div>
+              <div class="timeline__meta">
+                <span>{{ item.period }}</span>
+                <span>{{ item.location }}</span>
+              </div>
+            </header>
+
+            <ul class="timeline__points">
+              @for (point of item.points; track point) {
+                <li>{{ point }}</li>
+              }
+            </ul>
+          </div>
+        </article>
+      }
+    </div>
+  </div>
+</section>

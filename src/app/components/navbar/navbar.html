@@ -1,0 +1,38 @@
+<header class="nav" [class.nav--scrolled]="scrolled()">
+  <div class="nav__inner container">
+    <a href="#top" class="nav__logo">AA<span class="dot">.</span></a>
+
+    <nav class="nav__links" [class.nav__links--open]="menuOpen()">
+      @for (link of links; track link.href) {
+        <a [href]="link.href" (click)="closeMenu()">{{ link.label }}</a>
+      }
+    </nav>
+
+    <div class="nav__actions">
+      <button
+        type="button"
+        class="theme-toggle"
+        (click)="toggleTheme()"
+        [attr.aria-label]="themeService.theme() === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'"
+        title="Toggle color theme"
+      >
+        @if (themeService.theme() === 'dark') {
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <circle cx="12" cy="12" r="4.5" />
+            <path d="M12 2.5v2.2M12 19.3v2.2M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6" />
+          </svg>
+        } @else {
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M20.7 14.9a8.6 8.6 0 0 1-10.6-10.6A9 9 0 1 0 20.7 14.9Z" />
+          </svg>
+        }
+      </button>
+
+      <a class="btn btn-primary nav__cta" href="#contact">Let's talk</a>
+
+      <button type="button" class="burger" (click)="toggleMenu()" [class.burger--open]="menuOpen()" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>

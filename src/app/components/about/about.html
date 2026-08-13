@@ -1,0 +1,50 @@
+<section id="about" class="section about">
+  <div class="container">
+    <p class="eyebrow" appReveal>About</p>
+    <h2 class="section-title" appReveal>
+      Foundation first, <span class="gradient-text">shipping always.</span>
+    </h2>
+
+    <div class="about__grid">
+      <p class="about__bio" appReveal [appRevealDelay]="80">
+        I'm a backend-focused software engineer with a solid foundation in computer engineering
+        and hands-on experience designing scalable, microservices-based backend systems using
+        Java and Spring Boot. I like turning ambiguous requirements into RESTful APIs, clean
+        data models, and pipelines that deploy themselves — with Docker and CI/CD doing the
+        boring parts so the architecture can stay the interesting part. I'm looking to join a
+        dynamic engineering team and keep growing as a backend developer.
+      </p>
+
+      <div class="about__languages" appReveal [appRevealDelay]="160">
+        <h3>Languages</h3>
+        <ul>
+          @for (lang of languages; track lang.name) {
+            <li>
+              <span>{{ lang.name }}</span>
+              <span class="level">{{ lang.level }}</span>
+            </li>
+          }
+        </ul>
+      </div>
+    </div>
+
+    <div class="about__education">
+      @for (item of education; track item.school; let i = $index) {
+        <div class="edu-card" appReveal [appRevealDelay]="i * 100">
+          <div class="edu-card__mark" aria-hidden="true"></div>
+          <div>
+            <h3>{{ item.school }}</h3>
+            <p class="edu-card__degree">{{ item.degree }}</p>
+            @if (item.detail) {
+              <p class="edu-card__detail">{{ item.detail }}</p>
+            }
+          </div>
+          <div class="edu-card__meta">
+            <span>{{ item.period }}</span>
+            <span>{{ item.location }}</span>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>
