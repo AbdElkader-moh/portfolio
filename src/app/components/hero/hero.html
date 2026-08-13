@@ -6,22 +6,33 @@
   </div>
 
   <div class="container hero__inner">
-    <p class="eyebrow" appReveal>Backend Software Engineer</p>
+    <div class="hero__grid">
+      <div class="hero__content">
+        <p class="eyebrow" appReveal>Backend Software Engineer</p>
 
-    <h1 class="hero__title" appReveal [appRevealDelay]="80">
-      Building backend systems<br />
-      that <span class="gradient-text">actually hold up.</span>
-    </h1>
+        <h1 class="hero__title" appReveal [appRevealDelay]="80">
+          Building backend systems<br />
+          that <span class="gradient-text">actually hold up.</span>
+        </h1>
 
-    <p class="hero__lead" appReveal [appRevealDelay]="160">
-      I'm Abdelkader Abouakkada — a computer engineering student and backend engineer who designs
-      scalable, microservices-based systems with Java, Spring Boot, and Docker. Currently chasing
-      a dual degree between Alexandria and Northampton, and shipping real APIs along the way.
-    </p>
+        <p class="hero__lead" appReveal [appRevealDelay]="160">
+          I'm Abdelkader Abouakkada — a computer engineering student and backend engineer who designs
+          scalable, microservices-based systems with Java, Spring Boot, and Docker. Currently chasing
+          a dual degree between Alexandria and Northampton, and shipping real APIs along the way.
+        </p>
 
-    <div class="hero__actions" appReveal [appRevealDelay]="240">
-      <a class="btn btn-primary" href="#projects">View projects</a>
-      <a class="btn btn-ghost" href="#contact">Get in touch</a>
+        <div class="hero__actions" appReveal [appRevealDelay]="240">
+          <a class="btn btn-primary" href="#projects">View projects</a>
+          <a class="btn btn-ghost" href="#contact">Get in touch</a>
+          <a class="btn btn-ghost" href="Abdelkader_Abouakkada_CV.pdf" download>Download CV</a>
+        </div>
+      </div>
+
+      <div class="hero__portrait" appReveal [appRevealDelay]="120">
+        <div class="hero__portrait-frame">
+          <img src="profile.jpg" alt="Portrait of Abdelkader Abouakkada" width="360" height="360" />
+        </div>
+      </div>
     </div>
 
     <dl class="hero__stats" appReveal [appRevealDelay]="320">
