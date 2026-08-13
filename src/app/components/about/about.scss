@@ -102,7 +102,7 @@
     gap: 4px;
     font-size: 13.5px;
     color: var(--text-faint);
-    text-align: right;
+    text-align: end;
     white-space: nowrap;
   }
 
@@ -116,7 +116,7 @@
 
     &__meta {
       align-items: flex-start;
-      text-align: left;
+      text-align: start;
     }
   }
 }

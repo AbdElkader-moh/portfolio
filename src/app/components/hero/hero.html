@@ -8,23 +8,21 @@
   <div class="container hero__inner">
     <div class="hero__grid">
       <div class="hero__content">
-        <p class="eyebrow" appReveal>Backend Software Engineer</p>
+        <p class="eyebrow" appReveal>{{ languageService.t().hero.eyebrow }}</p>
 
         <h1 class="hero__title" appReveal [appRevealDelay]="80">
-          Building backend systems<br />
-          that <span class="gradient-text">actually hold up.</span>
+          {{ languageService.t().hero.titleLine1 }}<br />
+          {{ languageService.t().hero.titleLine2Plain }}<span class="gradient-text">{{ languageService.t().hero.titleLine2Gradient }}</span>
         </h1>
 
         <p class="hero__lead" appReveal [appRevealDelay]="160">
-          I'm Abdelkader Abouakkada — a computer engineering graduate and backend engineer who designs
-          scalable, microservices-based systems with Java, Spring Boot, and Docker. I hold a dual
-          degree between Alexandria and Northampton, and I've been shipping real APIs along the way.
+          {{ languageService.t().hero.lead }}
         </p>
 
         <div class="hero__actions" appReveal [appRevealDelay]="240">
-          <a class="btn btn-primary" href="#projects">View projects</a>
-          <a class="btn btn-ghost" href="#contact">Get in touch</a>
-          <a class="btn btn-ghost" href="Abdelkader_Abouakkada_CV.pdf" download>Download CV</a>
+          <a class="btn btn-primary" href="#projects">{{ languageService.t().hero.ctaProjects }}</a>
+          <a class="btn btn-ghost" href="#contact">{{ languageService.t().hero.ctaContact }}</a>
+          <a class="btn btn-ghost" href="Abdelkader_Abouakkada_CV.pdf" download>{{ languageService.t().hero.ctaCV }}</a>
         </div>
       </div>
 
@@ -36,7 +34,7 @@
     </div>
 
     <dl class="hero__stats" appReveal [appRevealDelay]="320">
-      @for (stat of stats; track stat.label) {
+      @for (stat of languageService.t().hero.stats; track stat.label) {
         <div class="hero__stat">
           <dt>{{ stat.value }}</dt>
           <dd>{{ stat.label }}</dd>
@@ -45,7 +43,7 @@
     </dl>
   </div>
 
-  <a class="hero__scroll" href="#about" aria-label="Scroll to about section">
+  <a class="hero__scroll" href="#about" [attr.aria-label]="languageService.t().hero.scrollAria">
     <span></span>
   </a>
 </section>

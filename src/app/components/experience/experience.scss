@@ -86,7 +86,7 @@
 
   li {
     position: relative;
-    padding-left: 22px;
+    padding-inline-start: 22px;
     font-size: 15px;
     color: var(--text-dim);
     line-height: 1.65;
@@ -94,7 +94,7 @@
     &::before {
       content: '';
       position: absolute;
-      left: 0;
+      inset-inline-start: 0;
       top: 9px;
       width: 8px;
       height: 1px;

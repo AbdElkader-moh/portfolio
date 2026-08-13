@@ -253,6 +253,37 @@ button {
   transform: translateY(0);
 }
 
+// ---------------------------------------------------------------------------
+// RTL (Arabic) support
+// ---------------------------------------------------------------------------
+:root[dir='rtl'] {
+  --font-display: 'Cairo', 'Inter', system-ui, sans-serif;
+  --font-body: 'Cairo', system-ui, -apple-system, sans-serif;
+  --font-mono: 'Cairo', system-ui, sans-serif;
+}
+
+[dir='rtl'] {
+  h1, h2, h3, h4, h5,
+  .eyebrow,
+  .hero__lead,
+  .about__bio,
+  .section-lead,
+  .project-card__period,
+  .about__languages .level,
+  .about__languages h3,
+  .edu-card__detail,
+  .timeline__meta,
+  .edu-card__meta,
+  .hero__stat dd {
+    letter-spacing: normal;
+  }
+
+  .eyebrow,
+  .about__languages h3 {
+    text-transform: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   [appReveal] {
     opacity: 1;

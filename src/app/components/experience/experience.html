@@ -1,18 +1,17 @@
 <section id="experience" class="section experience">
   <div class="container">
-    <p class="eyebrow" appReveal>Experience</p>
-    <h2 class="section-title" appReveal>Where I've been building.</h2>
+    <p class="eyebrow" appReveal>{{ languageService.t().experience.eyebrow }}</p>
+    <h2 class="section-title" appReveal>{{ languageService.t().experience.title }}</h2>
     <p class="section-lead" appReveal [appRevealDelay]="80">
-      Two internships, one recurring theme: turning specs into APIs that survive contact with
-      real traffic.
+      {{ languageService.t().experience.lead }}
     </p>
 
     <div class="timeline">
-      @for (item of items; track item.company; let i = $index) {
+      @for (item of languageService.t().experience.items; track item.company; let i = $index) {
         <article class="timeline__item" appReveal [appRevealDelay]="i * 120">
           <div class="timeline__rail">
             <span class="timeline__dot"></span>
-            @if (i < items.length - 1) {
+            @if (i < languageService.t().experience.items.length - 1) {
               <span class="timeline__line"></span>
             }
           </div>

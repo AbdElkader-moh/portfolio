@@ -1,6 +1,6 @@
 <footer class="footer">
   <div class="container footer__inner">
-    <p>&copy; {{ year }} Abdelkader Abouakkada. Built with Angular.</p>
-    <a href="#top" class="footer__top">Back to top ↑</a>
+    <p>{{ languageService.t().footer.copyright.replace('{year}', year.toString()) }}</p>
+    <a href="#top" class="footer__top">{{ languageService.t().footer.backToTop }}</a>
   </div>
 </footer>

@@ -1,13 +1,13 @@
 <section id="projects" class="section projects">
   <div class="container">
-    <p class="eyebrow" appReveal>Projects</p>
-    <h2 class="section-title" appReveal>Things I've shipped.</h2>
+    <p class="eyebrow" appReveal>{{ languageService.t().projects.eyebrow }}</p>
+    <h2 class="section-title" appReveal>{{ languageService.t().projects.title }}</h2>
     <p class="section-lead" appReveal [appRevealDelay]="80">
-      A couple of systems that went from architecture diagram to running containers.
+      {{ languageService.t().projects.lead }}
     </p>
 
     <div class="projects__grid">
-      @for (item of items; track item.name; let i = $index) {
+      @for (item of languageService.t().projects.items; track item.name; let i = $index) {
         <article class="project-card" appReveal [appRevealDelay]="i * 120">
           <div class="project-card__index">0{{ i + 1 }}</div>
 

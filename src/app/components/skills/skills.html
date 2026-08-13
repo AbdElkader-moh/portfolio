@@ -1,13 +1,13 @@
 <section id="skills" class="section skills">
   <div class="container">
-    <p class="eyebrow" appReveal>Toolkit</p>
-    <h2 class="section-title" appReveal>What I build with.</h2>
+    <p class="eyebrow" appReveal>{{ languageService.t().skills.eyebrow }}</p>
+    <h2 class="section-title" appReveal>{{ languageService.t().skills.title }}</h2>
     <p class="section-lead" appReveal [appRevealDelay]="80">
-      The stack I reach for when turning a spec into a running service.
+      {{ languageService.t().skills.lead }}
     </p>
 
     <div class="skills__grid">
-      @for (group of groups; track group.title; let i = $index) {
+      @for (group of languageService.t().skills.groups; track group.title; let i = $index) {
         <div class="skill-card" appReveal [appRevealDelay]="i * 90">
           <span class="skill-card__icon">{{ group.icon }}</span>
           <h3>{{ group.title }}</h3>

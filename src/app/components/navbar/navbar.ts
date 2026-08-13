@@ -1,10 +1,6 @@
 import { Component, HostListener, inject, signal } from '@angular/core';
 import { ThemeService } from '../../services/theme';
-
-interface NavLink {
-  label: string;
-  href: string;
-}
+import { LanguageService } from '../../services/language';
 
 @Component({
   selector: 'app-navbar',
@@ -14,17 +10,10 @@ interface NavLink {
 })
 export class Navbar {
   protected readonly themeService = inject(ThemeService);
+  protected readonly languageService = inject(LanguageService);
 
   protected readonly scrolled = signal(false);
   protected readonly menuOpen = signal(false);
-
-  protected readonly links: NavLink[] = [
-    { label: 'About', href: '#about' },
-    { label: 'Experience', href: '#experience' },
-    { label: 'Projects', href: '#projects' },
-    { label: 'Skills', href: '#skills' },
-    { label: 'Contact', href: '#contact' },
-  ];
 
   @HostListener('window:scroll')
   onScroll(): void {
@@ -41,5 +30,9 @@ export class Navbar {
 
   toggleTheme(): void {
     this.themeService.toggle();
+  }
+
+  toggleLanguage(): void {
+    this.languageService.toggle();
   }
 }
